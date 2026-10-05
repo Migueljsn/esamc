@@ -1,13 +1,14 @@
 /**
  * Escola Santa Angélica — Google Apps Script (Leads)
  *
- * Este script recebe leads de TRÊS páginas diferentes do mesmo site:
+ * Este script recebe leads de QUATRO páginas diferentes do mesmo site:
  *   - Home (matrícula geral, Infantil ao Médio)      → aba "Leads Matrícula ESA"
  *   - /teste-bolsa (Teste Bolsa, a partir do 2º ano) → aba "Leads Teste Bolsa ESA"
  *   - /masterclass (turma antiga, foco ENEM/R$70)    → aba "Leads ESA MasterClass"
+ *   - /mega-revisao (evento de revisão ENEM, R$35)   → aba "Leads Mega Revisão ESA"
  *
  * A escolha da aba é feita pelo campo `produto` enviado no payload
- * ("matricula", "teste_bolsa" ou "masterclass"). Se vier vazio/desconhecido,
+ * ("matricula", "teste_bolsa", "masterclass" ou "mega_revisao"). Se vier vazio/desconhecido,
  * cai em "matricula" por padrão.
  *
  * Para publicar uma mudança:
@@ -23,6 +24,7 @@ const SPREADSHEET_ID = ""; // preencha só se for script standalone
 const SHEET_MATRICULA    = "Leads Matrícula ESA";
 const SHEET_TESTE_BOLSA  = "Leads Teste Bolsa ESA";
 const SHEET_MASTERCLASS  = "Leads ESA MasterClass";
+const SHEET_MEGA_REVISAO = "Leads Mega Revisão ESA";
 
 const HEADERS_MATRICULA = [
   "Data/Hora", "Etapa", "Nome do Responsável", "WhatsApp", "E-mail", "Bairro",
@@ -43,6 +45,13 @@ const HEADERS_TESTE_BOLSA = [
 const HEADERS_MASTERCLASS = [
   "Data/Hora", "Etapa", "Nome", "WhatsApp", "E-mail", "Bairro",
   "Curso Desejado", "Maior Dificuldade no ENEM", "Quando Quer Começar",
+  "UTM Source", "UTM Medium", "UTM Campaign", "UTM Term", "UTM Content", "UTM ID",
+  "URL da Página", "Referrer", "Resolução de Tela", "Viewport",
+  "Idioma", "Fuso Horário", "Plataforma", "Tipo de Conexão", "User Agent",
+];
+
+const HEADERS_MEGA_REVISAO = [
+  "Data/Hora", "Etapa", "Nome", "WhatsApp", "Série", "Escola",
   "UTM Source", "UTM Medium", "UTM Campaign", "UTM Term", "UTM Content", "UTM ID",
   "URL da Página", "Referrer", "Resolução de Tela", "Viewport",
   "Idioma", "Fuso Horário", "Plataforma", "Tipo de Conexão", "User Agent",
@@ -134,8 +143,11 @@ function doPost(e) {
     const data = JSON.parse(e.postData ? e.postData.contents : "{}");
     const isMasterclass = data.produto === "masterclass";
     const isTesteBolsa  = data.produto === "teste_bolsa";
+    const isMegaRevisao = data.produto === "mega_revisao";
 
-    const sheet = isMasterclass
+    const sheet = isMegaRevisao
+      ? getOrCreateSheet_(SHEET_MEGA_REVISAO, HEADERS_MEGA_REVISAO)
+      : isMasterclass
       ? getOrCreateSheet_(SHEET_MASTERCLASS, HEADERS_MASTERCLASS)
       : isTesteBolsa
       ? getOrCreateSheet_(SHEET_TESTE_BOLSA, HEADERS_TESTE_BOLSA)
@@ -159,7 +171,15 @@ function doPost(e) {
       data.user_agent         || "",
     ];
 
-    const row = isMasterclass ? [
+    const row = isMegaRevisao ? [
+      data.timestamp          || new Date().toISOString(),
+      "NOVA",
+      data.nome               || "",
+      whatsappLink_(data.whatsapp),
+      data.serie              || "",
+      data.escola             || "",
+      ...commonTail,
+    ] : isMasterclass ? [
       data.timestamp          || new Date().toISOString(),
       "NOVA",
       data.nome               || "",
@@ -265,6 +285,25 @@ function testarMasterclass() {
         quando_comecar: "Agora mesmo",
         utm_source: "google", utm_medium: "cpc", utm_campaign: "enem2025",
         page_url: "https://esamasterclass.com.br/masterclass", referrer: "https://google.com",
+        screen_resolution: "1920x1080", viewport: "1440x900",
+        language: "pt-BR", timezone: "America/Fortaleza",
+        platform: "MacIntel", connection_type: "4g", user_agent: "Teste",
+      }),
+    },
+  };
+  Logger.log(doPost(e).getContent());
+}
+
+function testarMegaRevisao() {
+  const e = {
+    postData: {
+      contents: JSON.stringify({
+        produto: "mega_revisao",
+        timestamp: new Date().toISOString(),
+        nome: "Teste Revisão", whatsapp: "(86) 99111-2233",
+        serie: "3º ano do Ensino Médio", escola: "Escola Teste",
+        utm_source: "instagram", utm_medium: "social", utm_campaign: "megarevisao",
+        page_url: "https://escolasantaangelica.com.br/mega-revisao", referrer: "https://instagram.com",
         screen_resolution: "1920x1080", viewport: "1440x900",
         language: "pt-BR", timezone: "America/Fortaleza",
         platform: "MacIntel", connection_type: "4g", user_agent: "Teste",
