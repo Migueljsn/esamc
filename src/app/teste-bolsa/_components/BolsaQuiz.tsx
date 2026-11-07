@@ -75,7 +75,7 @@ async function sendToSheets(data: FormData) {
 }
 
 function buildWhatsAppUrl(data: FormData) {
-  const phone = "558688796879";
+  const phone = "5586988796879";
   const msg = `Olá! Me chamo ${data.nome} 👋\n\nAcabei de me cadastrar no site da Escola Santa Angélica para agendar o Teste Bolsa (26/09) de ${data.nome_aluno || "meu(minha) filho(a)"}, para matrícula no próximo ano letivo.\n\n🎓 Série pretendida: ${data.serie}\n📍 Bairro: ${data.bairro}`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
@@ -190,7 +190,7 @@ export function BolsaQuiz() {
     if (step === 6) {
       setSubmitting(true);
       sendToSheets(form);
-      trackLead({ serie: form.serie, nome_aluno: form.nome_aluno, produto: "teste_bolsa" });
+      trackLead({ serie: form.serie, produto: "teste_bolsa" });
       setSubmitting(false);
       animateTo(7, "fwd");
       return;

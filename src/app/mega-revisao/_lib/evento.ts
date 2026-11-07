@@ -7,5 +7,5 @@ export const EVENTO = {
   horario: "13h",
   local: "Auditório da Uninassau",
   valor: "R$ 35",
-  whatsapp: "558688796879",
+  whatsapp: "5586988796879",
 } as const;

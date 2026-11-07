@@ -76,7 +76,7 @@ async function sendToSheets(data: FormData) {
 }
 
 function buildWhatsAppUrl(data: FormData) {
-  const phone = "5586995248350";
+  const phone = "5586988796879";
   const msg = `Olá! Me chamo ${data.nome} 👋\n\nAcabei de me cadastrar no site da Escola Santa Angélica para matricular ${data.nome_aluno || "meu(minha) filho(a)"}.\n\n🎓 Série pretendida: ${data.serie}\n📍 Bairro: ${data.bairro}\n📆 Quando pretende matricular: ${data.quando_matricular}`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
@@ -198,7 +198,7 @@ export function LeadQuiz() {
     if (step === 7) {
       setSubmitting(true);
       sendToSheets(form);
-      trackLead({ serie: form.serie, nome_aluno: form.nome_aluno });
+      trackLead({ serie: form.serie, produto: "matricula" });
       setSubmitting(false);
       animateTo(8, "fwd");
       return;
@@ -215,7 +215,7 @@ export function LeadQuiz() {
     if (!autoNext) return;
     if (step === 7) {
       sendToSheets(updated);
-      trackLead({ serie: updated.serie, nome_aluno: updated.nome_aluno });
+      trackLead({ serie: updated.serie, produto: "matricula" });
       setTimeout(() => animateTo(8, "fwd"), 400);
     } else {
       setTimeout(() => animateTo(step + 1, "fwd"), 400);

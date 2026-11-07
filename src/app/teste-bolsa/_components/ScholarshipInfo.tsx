@@ -13,7 +13,7 @@ const INCLUSIONS = [
   "Bolsa de até 100% na mensalidade para aprovados",
   "Resultado e condições explicados pela secretaria",
   "Vagas limitadas — agendamento por ordem de inscrição",
-  "Atendimento pelo WhatsApp: (86) 8879-6879",
+  "Atendimento pelo WhatsApp: (86) 98879-6879",
 ];
 
 export function ScholarshipInfo() {

@@ -22,7 +22,7 @@ const INCLUSIONS = [
   `Local: ${EVENTO.local}`,
   "Aberta a qualquer série do Ensino Médio, de qualquer escola",
   `Investimento: apenas ${EVENTO.valor}`,
-  `Inscrição e dúvidas pelo WhatsApp: (86) 8879-6879`,
+  `Inscrição e dúvidas pelo WhatsApp: (86) 98879-6879`,
 ];
 
 export function EventInfo() {

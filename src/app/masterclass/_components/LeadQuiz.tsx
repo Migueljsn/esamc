@@ -76,7 +76,7 @@ async function sendToSheets(data: FormData) {
 }
 
 function buildWhatsAppUrl(data: FormData) {
-  const phone = "5586995248350";
+  const phone = "5586988796879";
   const msg = `Olá! Me chamo ${data.nome} 👋\n\nAcabei de me cadastrar no site do ESA MasterClass e quero saber mais sobre o programa.\n\n🎓 Curso que quero fazer: ${data.curso}\n📚 Minha maior dificuldade no ENEM: ${data.dificuldade}\n📍 Bairro: ${data.bairro}`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
@@ -199,7 +199,7 @@ export function LeadQuiz() {
     if (step === 7) {
       setSubmitting(true);
       sendToSheets(form);
-      trackLead({ curso: form.curso, dificuldade: form.dificuldade });
+      trackLead({ curso: form.curso, dificuldade: form.dificuldade, produto: "masterclass" });
       setSubmitting(false);
       animateTo(8, "fwd");
       return;
@@ -216,7 +216,7 @@ export function LeadQuiz() {
     if (!autoNext) return;
     if (step === 7) {
       sendToSheets(updated);
-      trackLead({ curso: updated.curso, dificuldade: updated.dificuldade });
+      trackLead({ curso: updated.curso, dificuldade: updated.dificuldade, produto: "masterclass" });
       setTimeout(() => animateTo(8, "fwd"), 400);
     } else {
       setTimeout(() => animateTo(step + 1, "fwd"), 400);
