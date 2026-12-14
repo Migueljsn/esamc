@@ -77,7 +77,7 @@ export function LeadForm({ id, origem, submitLabel = "Quero falar com a escola" 
     <form
       onSubmit={onSubmit}
       noValidate
-      className="w-full rounded-2xl border border-border bg-secondary/90 p-5 sm:p-6 text-left backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+      className="w-full rounded-2xl border border-border bg-secondary/95 p-5 sm:p-6 text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
     >
       <div className="flex flex-col gap-4">
         <Field id={`${id}-nome`} label="Seu nome" error={errors.nome}>

@@ -41,7 +41,7 @@ export function MobileCTA() {
   return (
     <div
       ref={barRef}
-      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-primary/95 px-4 pt-3 backdrop-blur-md"
+      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-primary px-4 pt-3"
       style={{ transform: "translateY(120%)", paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       aria-hidden={!visible}
     >

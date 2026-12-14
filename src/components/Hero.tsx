@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LeadForm } from "@/components/LeadForm";
@@ -78,9 +79,14 @@ export function Hero() {
       className="relative min-h-[100svh] flex flex-col items-center justify-center overflow-hidden noise pt-20 pb-12 lg:py-24"
     >
       {/* Poster estático (sempre) + vídeo só no desktop */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/hero-poster.webp)" }}
+      <Image
+        src="/hero-poster.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        quality={60}
+        className="object-cover object-center"
         aria-hidden
       />
       <video

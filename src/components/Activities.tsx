@@ -107,17 +107,17 @@ export function Activities() {
     const ctx = gsap.context(() => {
       gsap.from(".activities-label", {
         opacity: 0, x: -30, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play none none reverse" },
+        scrollTrigger: { trigger: sectionRef.current, start: "top 75%", once: true },
       });
 
       gsap.from(".activities-title-line", {
         y: "110%", duration: 1.0, stagger: 0.15, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 70%", toggleActions: "play none none reverse" },
+        scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
       });
 
       gsap.from(".activity-card", {
         opacity: 0, y: 60, duration: 0.8, stagger: 0.15, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 70%", toggleActions: "play none none reverse" },
+        scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
       });
     }, sectionRef);
 
@@ -127,7 +127,7 @@ export function Activities() {
   return (
     <section ref={sectionRef} id="atividades" className="py-24 md:py-36 px-6 relative overflow-hidden">
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] opacity-[0.06] blur-3xl pointer-events-none"
+        className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] opacity-[0.06] blur-3xl pointer-events-none"
         style={{ background: "radial-gradient(ellipse, #2563EB, transparent 70%)" }}
       />
 

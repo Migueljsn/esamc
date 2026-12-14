@@ -36,7 +36,7 @@ export function Approved() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 75%",
-          toggleActions: "play none none reverse",
+          once: true,
         },
       });
       gsap.from(".approved-title-line", {
@@ -44,7 +44,7 @@ export function Approved() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 70%",
-          toggleActions: "play none none reverse",
+          once: true,
         },
       });
 
@@ -63,9 +63,23 @@ export function Approved() {
         },
       });
 
+      // Só anima enquanto a seção está na tela
+      let inView = false;
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        onToggle: (self) => {
+          inView = self.isActive;
+          if (inView) tweenRef.current?.resume();
+          else tweenRef.current?.pause();
+        },
+      });
+      tweenRef.current.pause();
+
       // pause/resume on hover
       track.addEventListener("mouseenter", () => tweenRef.current?.pause());
-      track.addEventListener("mouseleave", () => tweenRef.current?.resume());
+      track.addEventListener("mouseleave", () => { if (inView) tweenRef.current?.resume(); });
     }, sectionRef);
 
     return () => ctx.revert();
