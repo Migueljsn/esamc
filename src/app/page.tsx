@@ -7,12 +7,11 @@ import { Approved } from "@/components/Approved";
 import { CTASection } from "@/components/CTASection";
 import { InstagramCTA } from "@/components/InstagramCTA";
 import { Footer } from "@/components/Footer";
-import { QuizProvider } from "@/context/QuizContext";
-import { LeadQuiz } from "@/components/LeadQuiz";
+import { MobileCTA } from "@/components/MobileCTA";
 
 export default function Home() {
   return (
-    <QuizProvider>
+    <>
       <main>
         <Hero />
         <Stats />
@@ -24,7 +23,7 @@ export default function Home() {
         <InstagramCTA />
         <Footer />
       </main>
-      <LeadQuiz />
-    </QuizProvider>
+      <MobileCTA />
+    </>
   );
 }

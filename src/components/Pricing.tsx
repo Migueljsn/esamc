@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useQuiz } from "@/context/QuizContext";
+import { scrollToForm } from "@/lib/lead";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +17,6 @@ const INCLUSIONS = [
 ];
 
 export function Pricing() {
-  const { openQuiz } = useQuiz();
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -78,7 +77,7 @@ export function Pricing() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="inscricao" className="py-24 md:py-36 px-6 max-w-4xl mx-auto">
+    <section ref={sectionRef} id="inscricao" className="py-20 md:py-36 px-5 sm:px-6 max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center mb-16">
         <div className="pricing-label flex items-center justify-center gap-2 mb-6 text-accent-light text-sm tracking-widest uppercase font-sans">
@@ -109,7 +108,7 @@ export function Pricing() {
 
         <div className="grid md:grid-cols-2 gap-0">
           {/* Price side */}
-          <div className="flex flex-col items-center justify-center p-12 text-center border-b md:border-b-0 md:border-r border-border">
+          <div className="flex flex-col items-center justify-center p-8 md:p-12 text-center border-b md:border-b-0 md:border-r border-border">
             <p className="text-muted text-sm uppercase tracking-widest mb-4 font-sans">Mensalidade</p>
             <div className="flex items-start gap-2">
               <span className="font-display text-3xl md:text-4xl font-extrabold leading-none text-text">Sob consulta</span>
@@ -117,7 +116,7 @@ export function Pricing() {
             <p className="text-muted text-sm mt-3 max-w-[220px]">Valor varia conforme o segmento e a série do aluno</p>
 
             <button
-              onClick={openQuiz}
+              onClick={() => scrollToForm()}
               className="mt-10 w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-display font-semibold text-base rounded-xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-light hover:scale-105 hover:shadow-[0_0_40px_rgba(37,99,235,0.4)]"
             >
               Consultar condições →
@@ -127,7 +126,7 @@ export function Pricing() {
           </div>
 
           {/* Inclusions side */}
-          <div className="p-12">
+          <div className="p-8 md:p-12">
             <p className="font-display font-semibold text-text mb-8 text-lg">O que está incluso:</p>
             <ul className="space-y-4">
               {INCLUSIONS.map((item, i) => (

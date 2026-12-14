@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Matrículas abertas na Escola Santa Angélica: da Educação Infantil ao Ensino Médio. Tradição desde 1984 em Teresina, PI.",
   keywords: ["Escola Santa Angélica", "ESA", "matrícula", "Educação Infantil", "Ensino Fundamental", "Ensino Médio", "Teresina", "escola particular"],
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/icon-256.png",
+    apple: "/icon-256.png",
   },
 };
 
